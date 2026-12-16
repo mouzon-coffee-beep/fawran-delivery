@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÙÙØ±Ø§Ù - ÙÙØ­Ø© Ø§ÙÙØ·Ø¹Ù</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#FF6B35;--primary-dark:#E55A25;--secondary:#004E64;--accent:#FFB400;--success:#2ECC71;--danger:#E74C3C;--warning:#F39C12;--bg:#F5F5F3;--card:#FFF;--text:#1A1A2E;--text2:#6B7280;--text3:#9CA3AF;--border:#E8E8E8;--shadow:0 2px 12px rgba(0,0,0,.06);--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+.login-box{background:#fff;border-radius:20px;padding:40px 30px;width:100%;max-width:400px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.login-box .logo{font-size:50px;margin-bottom:12px}.login-box h1{font-size:24px;margin-bottom:6px}.login-box p{color:var(--text2);font-size:14px;margin-bottom:30px}
+.login-box input{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Tajawal';font-size:15px;margin-bottom:12px;outline:none;transition:.3s}
+.login-box input:focus{border-color:var(--primary)}.login-box button{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-family:'Tajawal';font-size:16px;font-weight:700;cursor:pointer;transition:.3s}
+.login-box button:hover{background:var(--primary-dark)}.login-box .error{color:var(--danger);font-size:13px;margin-top:8px}
+.app{display:none}.header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.header h1{font-size:18px}.header-info{font-size:12px;opacity:.85}.header-right{display:flex;gap:8px}
+.header-btn{background:rgba(255,255,255,.2);border:none;color:#fff;width:40px;height:40px;border-radius:10px;font-size:18px;cursor:pointer;position:relative}
+.header-btn .notif-dot{position:absolute;top:4px;left:4px;width:10px;height:10px;background:var(--accent);border-radius:50%;border:2px solid var(--primary)}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}.tab{padding:12px 20px;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.3s;font-family:'Tajawal'}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.content{padding:16px}.stat-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}.stat-card .stat-icon{font-size:28px;margin-bottom:8px}
+.stat-card .stat-value{font-size:24px;font-weight:800}.stat-card .stat-label{font-size:12px;color:var(--text2);margin-top:2px}
+.order-card{background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border-right:4px solid var(--warning)}
+.order-card.accepted{border-right-color:var(--primary)}.order-card.preparing{border-right-color:var(--accent)}.order-card.ready{border-right-color:var(--success)}
+.order-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.order-num{font-weight:700;font-size:15px}
+.order-status{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;color:#fff}
+.status-Ø¬Ø¯ÙØ¯{background:var(--warning)}.status-ÙÙØ¨ÙÙ{background:var(--primary)}.status-ÙÙØ¯-Ø§ÙØªØ­Ø¶ÙØ±{background:var(--accent);color:var(--text)}
+.status-Ø¬Ø§ÙØ²{background:var(--success)}.status-ØªÙ.Ø§ÙØªÙØµÙÙ{background:var(--secondary)}.status-ÙÙØºÙ{background:var(--danger)}
+.order-items{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.6}.order-items strong{color:var(--text)}
+.order-bottom{display:flex;justify-content:space-between;align-items:center}.order-total{font-weight:800;color:var(--primary);font-size:16px}
+.order-time{font-size:12px;color:var(--text3)}.order-actions{display:flex;gap:8px;margin-top:10px}
+.action-btn{padding:10px 16px;border:none;border-radius:10px;font-family:'Tajawal';font-size:13px;font-weight:700;cursor:pointer;transition:.3s;flex:1}
+.btn-accept{background:var(--success);color:#fff}.btn-prepare{background:var(--accent);color:var(--text)}.btn-ready{background:var(--primary);color:#fff}
+.btn-reject{background:#fff;border:1.5px solid var(--danger);color:var(--danger)}.action-btn:hover{opacity:.9;transform:translateY(-1px)}
+.section-title{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.product-manage{background:#fff;border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.product-manage-info{flex:1}.product-manage-info h4{font-size:14px;font-weight:600}.product-manage-info p{font-size:12px;color:var(--text2)}
+.product-manage .price{font-weight:800;color:var(--primary);font-size:14px;white-space:nowrap}
+.toggle{width:44px;height:24px;background:var(--border);border-radius:12px;position:relative;cursor:pointer;transition:.3s;flex-shrink:0}
+.toggle.on{background:var(--success)}.toggle::after{content:'';width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:2px;right:2px;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on::after{right:22px}
+.empty{text-align:center;padding:40px;color:var(--text2)}.empty .icon{font-size:50px;margin-bottom:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:600;z-index:500;opacity:0;transition:.4s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}.toast.success{background:var(--success)}.toast.error{background:var(--danger)}
+.notif-sound{display:none}
+@media(min-width:768px){.stat-cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="logo">ð½ï¸</div>
+    <h1>ÙÙØ­Ø© Ø§ÙÙØ·Ø¹Ù</h1>
+    <p>Ø³Ø¬Ù Ø¯Ø®ÙÙÙ ÙØ¥Ø¯Ø§Ø±Ø© Ø·ÙØ¨Ø§ØªÙ</p>
+    <input type="tel" id="loginPhone" placeholder="Ø±ÙÙ Ø§ÙÙØ§ØªÙ">
+    <input type="password" id="loginPass" placeholder="ÙÙÙØ© Ø§ÙÙØ±ÙØ±" value="1234">
+    <button onclick="login()">ØªØ³Ø¬ÙÙ Ø§ÙØ¯Ø®ÙÙ</button>
+    <p class="error" id="loginError"></p>
+  </div>
+</div>
+
+<!-- App -->
+<div class="app" id="app">
+  <header class="header">
+    <div>
+      <h1 id="restName">Ø§ÙÙØ·Ø¹Ù</h1>
+      <div class="header-info" id="restInfo"></div>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" id="notifBtn" onclick="checkNewOrders()">ð<span class="notif-dot" id="notifDot" style="display:none"></span></button>
+      <button class="header-btn" onclick="logout()">ðª</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('orders',this)">ð Ø§ÙØ·ÙØ¨Ø§Øª</div>
+    <div class="tab" onclick="switchTab('menu',this)">ð½ï¸ Ø§ÙÙÙÙÙ</div>
+    <div class="tab" onclick="switchTab('stats',this)">ð Ø§ÙØ¥Ø­ØµØ§Ø¦ÙØ§Øª</div>
+  </div>
+
+  <div class="content" id="tabContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<audio id="orderSound" preload="auto" loop>
+  <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgipWFfWxkbH2QlZOHe3Nxd4SMjYR5cHB2goqNi4V9eHl+hYmHgnx4eHyChomIhIF9e3x+g4WEgH17fH+ChIWEgn9+fn+Bg4OBf35+f4GCg4KBf39/gIGCgoGAgICAgYGBgYCAgICBgYGBgICAgIGBgYGAgICAgYGBgYCAgA==" type="audio/wav">
+</audio>
+
+<script>
+const API = window.location.origin;
+let restaurant = null;
+let orders = [];
+let products = [];
+let currentTab = 'orders';
+let lastCheck = new Date().toISOString();
+
+async function login() {
+  const phone = document.getElementById('loginPhone').value.trim();
+  const password = document.getElementById('loginPass').value;
+  if (!phone) { document.getElementById('loginError').textContent = 'Ø£Ø¯Ø®Ù Ø±ÙÙ Ø§ÙÙØ§ØªÙ'; return; }
+  try {
+    const res = await fetch(`${API}/api/restaurants/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({phone,password}) });
+    if (!res.ok) { document.getElementById('loginError').textContent = 'Ø¨ÙØ§ÙØ§Øª Ø®Ø§Ø·Ø¦Ø©'; return; }
+    restaurant = await res.json();
+    localStorage.setItem('fawran_restaurant', JSON.stringify(restaurant));
+    showApp();
+  } catch(e) { document.getElementById('loginError').textContent = 'Ø®Ø·Ø£ ÙÙ Ø§ÙØ§ØªØµØ§Ù'; }
+}
+
+function showApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('restName').textContent = restaurant.name;
+  document.getElementById('restInfo').textContent = `${restaurant.category} â¢ ${restaurant.area}`;
+  loadOrders();
+  setInterval(pollOrders, 5000);
+}
+
+function logout() {
+  localStorage.removeItem('fawran_restaurant');
+  restaurant = null;
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+// Check saved login
+const saved = localStorage.getItem('fawran_restaurant');
+if (saved) { restaurant = JSON.parse(saved); showApp(); }
+
+function switchTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  if (tab === 'orders') loadOrders();
+  else if (tab === 'menu') loadMenu();
+  else if (tab === 'stats') loadStats();
+}
+
+// === ORDERS ===
+async function loadOrders() {
+  try {
+    const res = await fetch(`${API}/api/orders?restaurant_id=${restaurant.id}`);
+    orders = await res.json();
+    renderOrders();
+  } catch(e) { document.getElementById('tabContent').innerHTML = '<div class="empty"><div class="icon">ð¡</div><p>Ø®Ø·Ø£ ÙÙ Ø§ÙØªØ­ÙÙÙ</p></div>'; }
+}
+
+function renderOrders() {
+  const active = orders.filter(o => !['ØªÙ Ø§ÙØªÙØµÙÙ','ÙÙØºÙ'].includes(o.status));
+  const completed = orders.filter(o => o.status === 'ØªÙ Ø§ÙØªÙØµÙÙ').slice(0, 10);
+
+  const statusColors = {'Ø¬Ø¯ÙØ¯':'var(--warning)','ÙÙØ¨ÙÙ':'var(--primary)','ÙÙØ¯ Ø§ÙØªØ­Ø¶ÙØ±':'var(--accent)','Ø¬Ø§ÙØ²':'var(--success)','ÙÙ Ø§ÙØ·Ø±ÙÙ':'var(--secondary)','ØªÙ Ø§ÙØªÙØµÙÙ':'var(--success)','ÙÙØºÙ':'var(--danger)'};
+
+  document.getElementById('tabContent').innerHTML = `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-icon">ð</div><div class="stat-value">${active.length}</div><div class="stat-label">Ø·ÙØ¨Ø§Øª ÙØ´Ø·Ø©</div></div>
+      <div class="stat-card"><div class="stat-icon">â</div><div class="stat-value">${orders.filter(o=>o.status==='ØªÙ Ø§ÙØªÙØµÙÙ').length}</div><div class="stat-label">ÙÙØªÙÙØ©</div></div>
+      <div class="stat-card"><div class="stat-icon">ð°</div><div class="stat-value">${orders.filter(o=>o.status==='ØªÙ Ø§ÙØªÙØµÙÙ').reduce((s,o)=>s+o.total,0).toFixed(3)}</div><div class="stat-label">Ø§ÙØ¥ÙØ±Ø§Ø¯Ø§Øª Ø±.Ø¹</div></div>
+      <div class="stat-card"><div class="stat-icon">â­</div><div class="stat-value">${restaurant.rating}</div><div class="stat-label">Ø§ÙØªÙÙÙÙ</div></div>
+    </div>
+    <h3 class="section-title">ð Ø§ÙØ·ÙØ¨Ø§Øª Ø§ÙÙØ´Ø·Ø© (${active.length})</h3>
+    ${active.length === 0 ? '<div class="empty"><div class="icon">ð´</div><p>ÙØ§ ØªÙØ¬Ø¯ Ø·ÙØ¨Ø§Øª Ø­Ø§ÙÙØ§Ù</p></div>' :
+      active.map(o => {
+        const items = JSON.parse(o.items || '[]');
+        const nextStatus = {'Ø¬Ø¯ÙØ¯':'ÙÙØ¨ÙÙ','ÙÙØ¨ÙÙ':'ÙÙØ¯ Ø§ÙØªØ­Ø¶ÙØ±','ÙÙØ¯ Ø§ÙØªØ­Ø¶ÙØ±':'Ø¬Ø§ÙØ²','Ø¬Ø§ÙØ²':'ÙÙ Ø§ÙØ·Ø±ÙÙ'}[o.status];
+        const btnLabels = {'ÙÙØ¨ÙÙ':'ÙØ¨ÙÙ Ø§ÙØ·ÙØ¨','ÙÙØ¯ Ø§ÙØªØ­Ø¶ÙØ±':'Ø¨Ø¯Ø£ Ø§ÙØªØ­Ø¶ÙØ±','Ø¬Ø§ÙØ²':'Ø§ÙØ·ÙØ¨ Ø¬Ø§ÙØ²','ÙÙ Ø§ÙØ·Ø±ÙÙ':'ØªÙ Ø§ÙØªØ³ÙÙÙ'};
+        const btnClasses = {'ÙÙØ¨ÙÙ':'btn-accept','ÙÙØ¯ Ø§ÙØªØ­Ø¶ÙØ±':'btn-prepare','Ø¬Ø§ÙØ²':'btn-ready','ÙÙ Ø§ÙØ·Ø±ÙÙ':'btn-accept'};
+        return `
+          <div class="order-card ${o.status === 'ÙÙØ¨ÙÙ' ? 'accepted' : o.status === 'ÙÙØ¯ Ø§ÙØªØ­Ø¶ÙØ±' ? 'preparing' : o.status === 'Ø¬Ø§ÙØ²' ? 'ready' : ''}">
+            <div class="order-top">
+              <span class="order-num">#${o.order_number}</span>
+              <span class="order-status" style="background:${statusColors[o.status]}">${o.status}</span>
+            </div>
+            <div class="order-items">
+              <strong>${o.customer_name}</strong> â¢ ${o.customer_phone}<br>
+              ${items.map(it => `${it.name} Ã ${it.qty}`).join(' â¢ ')}
+              ${o.notes ? `<br>ð ${o.notes}` : ''}
+            </div>
+            <div class="order-bottom">
+              <span class="order-total">${o.total.toFixed(3)} Ø±.Ø¹</span>
+              <span class="order-time">${new Date(o.created_at).toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'})}</span>
+            </div>
+            <div class="order-actions">
+              ${nextStatus ? `<button class="action-btn ${btnClasses[nextStatus]}" onclick="updateStatus(${o.id},'${nextStatus}')">${btnLabels[nextStatus]}</button>` : ''}
+              ${o.status === 'Ø¬Ø¯ÙØ¯'? ``<button class="action-btn btn-reject" onclick="updateStatus(${o.id},'ÙÙØºÙ')">Ø±ÙØ¶</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    ${completed.length > 0 ? `<h3 class="section-title" style="margin-top:20px">â â­Ø¢Ø®Ø± Ø§ÙØ·ÙØ¨Ø§Øª Ø§ÙÙÙØªÙÙØ©</h3>
+      ${completed.map(o => {
+        const items = JSON.parse(o.items||'[]');
+        return `<div class="order-card" style="border-right-color:var(--success);opacity:.7">
+          <div class="order-top"><span class="order-num">#${o.order_number}</span><span class="order-status" style="background:var(--success)">ØªÙ Ø§ÙØªÙØµÙÙ</span></div>
+          <div class="order-items">${items.map(i=>`${i.name}Ã${i.qty}`).join(' â¢ ')}</div>
+          <div class="order-bottom"><span class="order-total">${o.total.toFixed(3)} Ø±.Ø¹</span><span class="order-time">${new Date(o.created_at).toLocaleDateString('ar-OM')}</span></div>
+        </div>`;
+      }).join('')}` : ''}
+  `;
+}
+
+async function updateStatus(orderId, status) {
+  try {
+    await fetch(`${API}/api/orders/${orderId}/status`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({status}) });
+    showToast(status === 'ÙÙØºÙ' ? 'ØªÙ Ø±ÙØ¶ Ø§ÙØ·ÙØ¨' : `ØªÙ ØªØ­Ø¯ÙØ« Ø§ÙØ­Ø§ÙØ©: ${status}`, status === 'ÙÙØºÙ' ? 'error' : 'success');
+    loadOrders();
+  } catch(e) { showToast('Ø®Ø·Ø£','error'); }
+}
+
+async function pollOrders() {
+  if (currentTab !== 'orders') return;
+  try {
+    const res = await fetch(`${API}/api/orders/new/poll?restaurant_id=${restaurant.id}&since=${lastCheck}`);
+    const newOrders = await res.json();
+    if (newOrders.length > 0) {
+      lastCheck = new Date().toISOString();
+      document.getElementById('notifDot').style.display = 'block';
+      try { document.getElementById('orderSound').play(); } catch(e){}
+      showToast(`ð¢ ${newOrders.length} Ø·ÙØ¨ Ø¬Ø¯ÙØ¯!`, 'success');
+      loadOrders();
+    }
+  } catch(e) {}
+}
+
+function checkNewOrders() {
+  document.getElementById('notifDot').style.display = 'none';
+  loadOrders();
+}
+
+// === MENU ===
+async function loadMenu() {
+  try {
+    const res = await fetch(`${API}/api/products?restaurant_id=${restaurant.id}`);
+    products = await res.json();
+    renderMenu();
+  } catch(e) {}
+}
+
+function renderMenu() {
+  const cats = {};
+  products.forEach(p => { if(!cats[p.category]) cats[p.category]=[]; cats[p.category].push(p); });
+
+  document.getElementById('tabContent').innerHTML = `
+    <h3 class="section-title">ð½ï¸ Ø¥Ø¯Ø§Ø±Ø© Ø§ÙÙÙÙÙ</h3>
+    ${Object.entries(cats).map(([cat, items]) => `
+      <h4 style="font-size:14px;font-weight:700;margin:16px 0 8px;color:var(--primary)">${cat} (${items.length})</h4>
+      ${items.map(p => `
+        <div class="product-manage">
+          <div class="product-manage-info">
+            <h4>${p.name}</h4>
+            <p>${p.description || ''}</p>
+          </div>
+          <span class="price">${p.price.toFixed(3)}</span>
+          <div class="toggle ${p.is_available ? 'on' : ''}" onclick="toggleProduct(${p.id}, ${p.is_available ? 0 : 1}, this)"></div>
+        </div>
+      `).join('')}
+    `).join('')}
+  `;
+}
+
+async function toggleProduct(id, available, el) {
+  try {
+    await fetch(`${API}/api/products/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({is_available: String(available)}) });
+    el.classList.toggle('on');
+    showToast(available ? 'Ø§ÙÙÙØªØ¬ ÙØªØ§Ø­ Ø§ÙØ¢Ù' : 'Ø§ÙÙÙØªØ¬ ØºÙØ± ÙØªØ§Ø­', available ? 'success' : '');
+  } catch(e) {}
+}
+
+// === STATS ===
+async function loadStats() {
+  document.getElementById('tabContent').innerHTML = `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-icon">ð</div><div class="stat-value">${orders.length}</div><div class="stat-label">Ø¥Ø¬ÙØ§ÙÙ Ø§ÙØ·ÙØ¨Ø§Øª</div></div>
+      <div class="stat-card"><div class="stat-icon">ð°</div><div class="stat-value">${orders.filter(o=>o.status==='ØªÙ Ø§ÙØªÙØµÙÙ').reduce((s,o)=>s+o.total,0).toFixed(3)}</div><div class="stat-label">Ø§ÙØ¥ÙØ±Ø§Ø¯Ø§Øª Ø±.Ø¹</div></div>
+      <div class="stat-card"><div class="stat-icon">â­</div><div class="stat-value">${restaurant.rating}</div><div class="stat-label">Ø§ÙØªÙÙÙÙ</div></div>
+      <div class="stat-card"><div class="stat-icon">â</div><div class="stat-value">${orders.filter(o=>o.status==='ÙÙØºÙ').length}</div><div class="stat-label">ÙÙØºÙØ©</div></div>
+    </div>
+    <div class="empty"><div class="icon">ð</div><p>Ø§ÙØ¥Ø­ØµØ§Ø¦ÙØ§Øª Ø§ÙØªÙØµÙÙÙØ© ÙØªØ§Ø­Ø© ÙÙ ÙÙØ­Ø© Ø§ÙØ¥Ø¯Ø§Ø±Ø©</p></div>
+  `;
+}
+
+function showToast(msg,type=''){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000)}
+</script>
+</body>
+</html>
